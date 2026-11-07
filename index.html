@@ -14,11 +14,20 @@
   </header>
 
   <main>
+    <section id="current" class="current-conditions" aria-label="Current conditions"></section>
   </main>
 
   <footer class="footnote">
     Data is a canned sample. No actual clouds were consulted.
   </footer>
 </div>
+
+<!-- Plain scripts on purpose: no modules, no build step, so the page renders
+     anywhere, including inside a file preview. Load order matters. -->
+<script src="data/observations.js"></script>
+<script src="src/weather.js"></script>
+<script>
+  Weather.renderCurrentConditions(document.getElementById('current'));
+</script>
 </body>
 </html>
