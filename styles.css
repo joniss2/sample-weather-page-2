@@ -39,6 +39,49 @@ main {
   margin: 0 auto;
 }
 
+.current-conditions h2 {
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(238, 244, 248, 0.7);
+  margin-bottom: 12px;
+}
+
+.conditions-card {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 28px 32px;
+  backdrop-filter: blur(4px);
+}
+
+.reading-temp {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.reading-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 17px;
+}
+
+.reading-condition {
+  font-weight: 600;
+}
+
+.reading-wind,
+.reading-humidity {
+  color: rgba(238, 244, 248, 0.8);
+  font-size: 15px;
+}
+
 .footnote {
   max-width: 640px;
   margin: 40px auto 0;
