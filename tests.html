@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fairview Weather - tests</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  .page {
+    min-height: 100vh;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    background: #1b2733;
+    color: #d8e2ea;
+    padding: 32px 24px;
+  }
+  .page h1 { font-size: 20px; margin-bottom: 4px; }
+  .page p { font-size: 13px; color: #8fa3b3; margin-bottom: 20px; }
+  ul { list-style: none; max-width: 640px; }
+  li {
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+  li.pass { background: rgba(74, 222, 128, 0.12); }
+  li.pass::before { content: "PASS  "; color: #4ade80; font-weight: 700; }
+  li.fail { background: rgba(248, 113, 113, 0.14); }
+  li.fail::before { content: "FAIL  "; color: #f87171; font-weight: 700; }
+  li .error { display: block; margin-top: 4px; color: #f8b4b4; font-size: 13px; }
+  .summary { margin-top: 18px; font-size: 15px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Tests</h1>
+  <p>Zero-dependency assertions. Open this file in a preview or a browser; no test runner needed.</p>
+  <ul id="results"></ul>
+  <div class="summary" id="summary"></div>
+</div>
+
+<script src="data/observations.js"></script>
+<script src="src/temperature.js"></script>
+<script>
+  const results = [];
+
+  function test(name, fn) {
+    try {
+      fn();
+      results.push({ name, ok: true });
+    } catch (e) {
+      results.push({ name, ok: false, error: e.message });
+    }
+  }
+
+  function assertEqual(actual, expected) {
+    if (actual !== expected) {
+      throw new Error('expected ' + JSON.stringify(expected) + ', got ' + JSON.stringify(actual));
+    }
+  }
+
+  // --- temperature.js ---------------------------------------------------
+
+  test('freezing point converts to 32°F', () => {
+    assertEqual(Weather.celsiusToFahrenheit(0), 32);
+  });
+
+  test('boiling point converts to 212°F', () => {
+    assertEqual(Weather.celsiusToFahrenheit(100), 212);
+  });
+
+  test('-40 is the same in both units', () => {
+    assertEqual(Weather.celsiusToFahrenheit(-40), -40);
+  });
+
+  test('formatTemperature rounds and adds the unit', () => {
+    assertEqual(Weather.formatTemperature(20.6), '69°F');
+  });
+
+  // --- observations.js --------------------------------------------------
+
+  test('the forecast covers five days', () => {
+    assertEqual(Weather.daily.length, 5);
+  });
+
+  test('every day has the fields the cards need', () => {
+    Weather.daily.forEach((day) => {
+      ['day', 'highC', 'lowC', 'condition', 'humidity', 'windKph'].forEach((key) => {
+        if (!(key in day)) throw new Error(day.day + ' is missing ' + key);
+      });
+    });
+  });
+
+  test('highs are above lows', () => {
+    Weather.daily.forEach((day) => {
+      if (day.highC <= day.lowC) throw new Error(day.day + ' has high <= low');
+    });
+  });
+
+  // --- render -----------------------------------------------------------
+
+  const list = document.getElementById('results');
+  results.forEach((r) => {
+    const li = document.createElement('li');
+    li.className = r.ok ? 'pass' : 'fail';
+    li.textContent = r.name;
+    if (!r.ok) {
+      const err = document.createElement('span');
+      err.className = 'error';
+      err.textContent = r.error;
+      li.appendChild(err);
+    }
+    list.appendChild(li);
+  });
+  const passed = results.filter((r) => r.ok).length;
+  document.getElementById('summary').textContent =
+    passed === results.length
+      ? 'All ' + results.length + ' tests pass.'
+      : passed + ' of ' + results.length + ' tests pass.';
+</script>
+</body>
+</html>
