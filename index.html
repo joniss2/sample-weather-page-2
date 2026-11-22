@@ -15,6 +15,7 @@
 
   <main>
     <section id="current" class="current-conditions" aria-label="Current conditions"></section>
+    <section id="forecast" class="forecast" aria-label="Five day forecast"></section>
   </main>
 
   <footer class="footnote">
@@ -27,8 +28,10 @@
 <script src="data/observations.js"></script>
 <script src="src/temperature.js"></script>
 <script src="src/weather.js"></script>
+<script src="src/forecast.js"></script>
 <script>
   Weather.renderCurrentConditions(document.getElementById('current'));
+  Weather.renderForecast(document.getElementById('forecast'));
 </script>
 </body>
 </html>

@@ -39,7 +39,8 @@ main {
   margin: 0 auto;
 }
 
-.current-conditions h2 {
+.current-conditions h2,
+.forecast h2 {
   font-size: 15px;
   font-weight: 600;
   text-transform: uppercase;
@@ -80,6 +81,53 @@ main {
 .reading-humidity {
   color: rgba(238, 244, 248, 0.8);
   font-size: 15px;
+}
+
+.forecast {
+  margin-top: 36px;
+}
+
+/* Cards for the five-day forecast. Written ahead of the rendering in
+   src/forecast.js, which still has to build them. */
+.forecast-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.forecast-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 14px 12px;
+  text-align: center;
+}
+
+.forecast-day {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.forecast-condition {
+  font-size: 13px;
+  color: rgba(238, 244, 248, 0.75);
+  margin-bottom: 8px;
+}
+
+.forecast-temps {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.forecast-placeholder {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  padding: 22px;
+  text-align: center;
+  font-size: 15px;
+  color: rgba(238, 244, 248, 0.7);
 }
 
 .footnote {
